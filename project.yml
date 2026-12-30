@@ -1,0 +1,26 @@
+name: SnowballMenu
+options: {bundleIdPrefix: com.snowball, deploymentTarget: {iOS: "17.0"}}
+settings: {SWIFT_VERSION: "5.0", TARGETED_DEVICE_FAMILY: "1"}
+targets:
+  SnowballMenu:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    dependencies: [{target: SnowballWidget}]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: 雪球菜单
+        NSSupportsLiveActivities: true
+        UIBackgroundModes: [audio]
+        UILaunchScreen: {}
+        CFBundleURLTypes: [{CFBundleURLSchemes: [snowball]}]
+  SnowballWidget:
+    type: app-extension
+    platform: iOS
+    sources: [Widget, Shared]
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: SnowballWidget
+        NSExtension: {NSExtensionPointIdentifier: com.apple.widgetkit-extension}
